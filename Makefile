@@ -25,7 +25,7 @@ BUNDLE_ICON := packaging/dmg/icon.icns
 
 DMG_BACKGROUND := packaging/dmg/bg.png
 
-.PHONY: all build install uninstall zip dmg stardict dist clean check-tools
+.PHONY: all build install uninstall zip dmg stardict web dist clean check-tools
 
 all: build
 
@@ -82,6 +82,10 @@ dmg: build $(DMG_BACKGROUND)
 # For iPhone and iPad dictionary apps. Does not need the DDK.
 stardict:
 	python3 scripts/stardict.py --out "$(STARDICT)" --version "$(VERSION)"
+
+# Installable web app for iPhone and iPad. Does not need the DDK.
+web:
+	python3 scripts/build_web.py
 
 dist: zip dmg stardict
 	cd "$(DIST_DIR)" && shasum -a 256 \

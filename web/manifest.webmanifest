@@ -1,0 +1,10 @@
+{
+  "name": "Persian English Dictionary",
+  "short_name": "Persian Dict",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f6",
+  "theme_color": "#f4f6f6",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -20,6 +20,9 @@ dictionary content belongs to the original authors.
 
 ## Install
 
+On an iPhone or iPad? Go to [iPhone and iPad](#iphone-and-ipad). The other steps
+are for Mac.
+
 ### Homebrew (recommended)
 
 ```sh
@@ -57,9 +60,19 @@ from the mounted volume.
 
 ### iPhone and iPad
 
-iOS and iPadOS cannot install Apple `.dictionary` bundles, so this dictionary
-cannot be added to the system **Look Up** panel there. Use the StarDict export
-in a dictionary app instead:
+1. Open **[this link](https://hrabizadeh.github.io/Persian-Glossaries-for-iOS-iPadOS/)** in Safari.
+2. Tap **Share** (if you don't see it, tap **•••** first), then **Add to Home
+   Screen**, then **Add**.
+3. Open the new icon once while online. After that it works offline.
+
+It is free and needs no App Store account. Search English words or Persian
+meanings.
+
+It is a separate app: iOS and iPadOS do not let anyone add a dictionary to the
+system **Look Up** panel.
+
+<details>
+<summary>Use it in another dictionary app (StarDict)</summary>
 
 1. Get `Persian-English-Dictionary-StarDict.zip`: run `make stardict` (needs
    only Python 3; the file is written to `dist/`), or download it from
@@ -75,6 +88,8 @@ in a dictionary app instead:
 
 These apps are independent of this project.
 
+</details>
+
 ## Build from source
 
 Building requires Apple's
@@ -85,6 +100,7 @@ macOS.
 make build     # compile the dictionary
 make install   # copy it to ~/Library/Dictionaries
 make stardict  # StarDict zip for iPhone and iPad (no DDK needed)
+make web       # web app for iPhone and iPad (no DDK needed)
 make dist      # zip + dmg + StarDict zip + SHA256SUMS in dist/
 ```
 
@@ -130,6 +146,9 @@ templates.
 
 ## نصب
 
+آیفون یا آیپد دارید؟ به بخش [آیفون و آیپد](#آیفون-و-آیپد) بروید. بقیهٔ مراحل برای
+مک است.
+
 ### Homebrew (پیشنهادی)
 
 ```sh
@@ -169,16 +188,26 @@ DMG برای نصب سیستمی مقصد کشیدن ندارد؛ دستورها
 
 ### آیفون و آیپد
 
-iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پس نمی‌توان این واژه‌نامه را
-به پنل **Look Up** سیستم در آن‌ها اضافه کرد. به‌جای آن از خروجی StarDict در یک
-برنامهٔ دیکشنری استفاده کنید:
+1. **[این پیوند](https://hrabizadeh.github.io/Persian-Glossaries-for-iOS-iPadOS/)** را در Safari باز کنید.
+2. دکمهٔ **Share** را بزنید (اگر آن را نمی‌بینید، اول **•••** را بزنید)، بعد
+**Add to Home Screen** و بعد **Add** را انتخاب کنید.
+3. یک بار با اینترنت آیکون جدید را باز کنید. بعد از آن بدون اینترنت کار می‌کند.
 
-۱. فایل `Persian-English-Dictionary-StarDict.zip` را با `make stardict` بسازید
+رایگان است و به حساب App Store نیاز ندارد. می‌توانید واژهٔ انگلیسی یا معنی فارسی
+را جست‌وجو کنید.
+
+این یک برنامهٔ جداگانه است؛ iOS و iPadOS اجازه نمی‌دهند واژه‌نامه‌ای به پنل
+**Look Up** سیستم اضافه شود.
+
+<details>
+<summary>استفاده در برنامه‌های دیکشنری دیگر (StarDict)</summary>
+
+1. فایل `Persian-English-Dictionary-StarDict.zip` را با `make stardict` بسازید
 (فقط Python 3 لازم دارد و فایل در `dist/` ساخته می‌شود) یا اگر در
 [Releases](https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/releases)
 موجود است، دانلود کنید.
-۲. آن را با AirDrop یا iCloud Drive به دستگاه منتقل کنید.
-۳. آن را در برنامه‌ای که StarDict می‌خواند وارد کنید، مثل
+2. آن را با AirDrop یا iCloud Drive به دستگاه منتقل کنید.
+3. آن را در برنامه‌ای که StarDict می‌خواند وارد کنید، مثل
 [Dicty](https://apps.apple.com/us/app/dicty/id969045273)،
 [Alpus](https://apps.apple.com/us/app/alpus/id1054362605) یا
 [Dictionary Universal](https://apps.apple.com/us/app/dictionary-universal/id312088272).
@@ -186,6 +215,8 @@ iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پ
 فایل‌های `.ifo`، `.idx` و `.dict` را وارد کنید.
 
 این برنامه‌ها مستقل از این پروژه‌اند.
+
+</details>
 
 ## ساخت از منبع
 
@@ -197,6 +228,7 @@ iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پ
 make build
 make install
 make stardict  # آیفون و آیپد؛ بدون نیاز به DDK
+make web       # برنامهٔ وب برای آیفون و آیپد
 make dist
 ```
 

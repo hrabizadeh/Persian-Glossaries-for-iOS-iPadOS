@@ -35,3 +35,6 @@ __pycache__/
 /promo/music.wav
 /promo/doran.css
 /promo/promo-*.mp4
+
+# Generated web app
+/build/web/

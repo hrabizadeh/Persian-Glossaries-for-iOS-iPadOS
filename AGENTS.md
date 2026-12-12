@@ -18,6 +18,7 @@ Linear project: none yet (maintainer will add one when needed).
 data/{a..z,_other}.xml → scripts/assemble.py → build/Persian-English-Dictionary.xml → `xmllint --noout` → `make -C build` (DDK) → build/objects/*.dictionary → dist/ (zip + dmg)
 
 - `make stardict` (`scripts/stardict.py`) exports data/ → dist/Persian-English-Dictionary-StarDict.zip for iPhone/iPad dictionary apps, because iOS cannot install `.dictionary` bundles. Pure Python, runs in CI.
+- `make web` (`scripts/build_web.py`) builds the installable web app for iPhone and iPad from `web/` and data/ → build/web/. `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to master.
 - DDK path is set via `DICT_BUILD_TOOL_DIR` in build/Makefile (typically `/Library/Developer/Extras/Dictionary Development Kit`).
 - Build inputs live in `build/`: `Makefile`, `DefaultStyle.css`, `Info.plist`.
 - Build takes minutes (~156k entries). `make install` copies to ~/Library/Dictionaries.
