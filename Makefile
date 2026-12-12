@@ -16,6 +16,7 @@ OBJECTS_DIR := $(BUILD_DIR)/objects
 DIST_DIR    := dist
 ZIP         := $(DIST_DIR)/Persian-English-Dictionary.zip
 DMG         := $(DIST_DIR)/Persian-English-Dictionary.dmg
+STARDICT    := $(DIST_DIR)/Persian-English-Dictionary-StarDict.zip
 SUMS        := $(DIST_DIR)/SHA256SUMS
 
 DDK ?= /Library/Developer/Extras/Dictionary Development Kit
@@ -24,7 +25,7 @@ BUNDLE_ICON := packaging/dmg/icon.icns
 
 DMG_BACKGROUND := packaging/dmg/bg.png
 
-.PHONY: all build install uninstall zip dmg dist clean check-tools
+.PHONY: all build install uninstall zip dmg stardict dist clean check-tools
 
 all: build
 
@@ -78,9 +79,13 @@ dmg: build $(DMG_BACKGROUND)
 		"$(DMG)" "$(BUILD_DIR)/dmg"
 	@echo "Created $(DMG)"
 
-dist: zip dmg
+# For iPhone and iPad dictionary apps. Does not need the DDK.
+stardict:
+	python3 scripts/stardict.py --out "$(STARDICT)" --version "$(VERSION)"
+
+dist: zip dmg stardict
 	cd "$(DIST_DIR)" && shasum -a 256 \
-		"$(notdir $(ZIP))" "$(notdir $(DMG))" > "$(notdir $(SUMS))"
+		"$(notdir $(ZIP))" "$(notdir $(DMG))" "$(notdir $(STARDICT))" > "$(notdir $(SUMS))"
 	@echo "Created $(SUMS)"
 	@ls -lh "$(DIST_DIR)"
 

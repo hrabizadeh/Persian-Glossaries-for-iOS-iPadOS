@@ -16,6 +16,7 @@ DIST="dist"
 FILES=(
   "$DIST/Persian-English-Dictionary.zip"
   "$DIST/Persian-English-Dictionary.dmg"
+  "$DIST/Persian-English-Dictionary-StarDict.zip"
   "$DIST/SHA256SUMS"
 )
 
@@ -57,6 +58,7 @@ fi
   echo
   echo "- \`Persian-English-Dictionary.zip\` (Homebrew cask payload)"
   echo "- \`Persian-English-Dictionary.dmg\` (manual install)"
+  echo "- \`Persian-English-Dictionary-StarDict.zip\` (iPhone and iPad dictionary apps)"
   echo "- \`SHA256SUMS\`"
 } > "$NOTES"
 

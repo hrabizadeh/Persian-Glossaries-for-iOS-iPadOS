@@ -55,6 +55,26 @@ sudo ditto *.dictionary /Library/Dictionaries/
 The DMG has no system-wide drop target; the commands above copy the bundle
 from the mounted volume.
 
+### iPhone and iPad
+
+iOS and iPadOS cannot install Apple `.dictionary` bundles, so this dictionary
+cannot be added to the system **Look Up** panel there. Use the StarDict export
+in a dictionary app instead:
+
+1. Get `Persian-English-Dictionary-StarDict.zip`: run `make stardict` (needs
+   only Python 3; the file is written to `dist/`), or download it from
+   [Releases](https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/releases)
+   if the release includes it.
+2. Copy it to the device with AirDrop or iCloud Drive.
+3. Import it into an app that reads StarDict, such as
+   [Dicty](https://apps.apple.com/us/app/dicty/id969045273),
+   [Alpus](https://apps.apple.com/us/app/alpus/id1054362605), or
+   [Dictionary Universal](https://apps.apple.com/us/app/dictionary-universal/id312088272).
+   If the app does not accept a zip, unzip it in **Files** and import the
+   folder with the `.ifo`, `.idx`, and `.dict` files.
+
+These apps are independent of this project.
+
 ## Build from source
 
 Building requires Apple's
@@ -64,7 +84,8 @@ macOS.
 ```sh
 make build     # compile the dictionary
 make install   # copy it to ~/Library/Dictionaries
-make dist      # zip + dmg + SHA256SUMS in dist/
+make stardict  # StarDict zip for iPhone and iPad (no DDK needed)
+make dist      # zip + dmg + StarDict zip + SHA256SUMS in dist/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the data layout and validation.
@@ -146,6 +167,26 @@ sudo ditto *.dictionary /Library/Dictionaries/
 DMG برای نصب سیستمی مقصد کشیدن ندارد؛ دستورهای بالا بسته را از والیوم بازشده
 کپی می‌کنند.
 
+### آیفون و آیپد
+
+iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پس نمی‌توان این واژه‌نامه را
+به پنل **Look Up** سیستم در آن‌ها اضافه کرد. به‌جای آن از خروجی StarDict در یک
+برنامهٔ دیکشنری استفاده کنید:
+
+۱. فایل `Persian-English-Dictionary-StarDict.zip` را با `make stardict` بسازید
+(فقط Python 3 لازم دارد و فایل در `dist/` ساخته می‌شود) یا اگر در
+[Releases](https://github.com/ehsania/Persian-Glossaries-for-Apple-Dictionary/releases)
+موجود است، دانلود کنید.
+۲. آن را با AirDrop یا iCloud Drive به دستگاه منتقل کنید.
+۳. آن را در برنامه‌ای که StarDict می‌خواند وارد کنید، مثل
+[Dicty](https://apps.apple.com/us/app/dicty/id969045273)،
+[Alpus](https://apps.apple.com/us/app/alpus/id1054362605) یا
+[Dictionary Universal](https://apps.apple.com/us/app/dictionary-universal/id312088272).
+اگر برنامه فایل zip را نمی‌پذیرد، آن را در **Files** باز کنید و پوشهٔ شامل
+فایل‌های `.ifo`، `.idx` و `.dict` را وارد کنید.
+
+این برنامه‌ها مستقل از این پروژه‌اند.
+
 ## ساخت از منبع
 
 ساخت نیاز به
@@ -155,6 +196,7 @@ DMG برای نصب سیستمی مقصد کشیدن ندارد؛ دستورها
 ```sh
 make build
 make install
+make stardict  # آیفون و آیپد؛ بدون نیاز به DDK
 make dist
 ```
 

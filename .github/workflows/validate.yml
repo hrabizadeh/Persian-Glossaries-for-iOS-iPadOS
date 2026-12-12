@@ -26,3 +26,9 @@ jobs:
 
       - name: Validate assembled XML
         run: python3 scripts/validate.py --file build/Persian-English-Dictionary.xml --skip-manifest
+
+      - name: Test StarDict export
+        run: python3 -m unittest discover tests
+
+      - name: Export StarDict (iPhone and iPad)
+        run: python3 scripts/stardict.py
