@@ -58,8 +58,23 @@ from the mounted volume.
 ### iPhone and iPad
 
 iOS and iPadOS cannot install Apple `.dictionary` bundles, so this dictionary
-cannot be added to the system **Look Up** panel there. Use the StarDict export
-in a dictionary app instead:
+cannot be added to the system **Look Up** panel there. There are two ways to
+use it instead.
+
+#### The app
+
+[`ios/`](ios) contains a native app for iPhone and iPad (iOS/iPadOS 17 or
+later). It works offline, searches English words and Persian meanings, and
+links related words. It is not on the App Store; install it with a Mac and
+Xcode 16 or later:
+
+1. Run `make ios-db` to build the dictionary database (needs only Python 3).
+2. Open `ios/PersianDictionary.xcodeproj` in Xcode.
+3. Under **Signing & Capabilities**, choose your team and, if Xcode asks for
+   it, a unique bundle identifier.
+4. Select your device and press **Run**.
+
+#### StarDict export for other dictionary apps
 
 1. Get `Persian-English-Dictionary-StarDict.zip`: run `make stardict` (needs
    only Python 3; the file is written to `dist/`), or download it from
@@ -85,6 +100,7 @@ macOS.
 make build     # compile the dictionary
 make install   # copy it to ~/Library/Dictionaries
 make stardict  # StarDict zip for iPhone and iPad (no DDK needed)
+make ios-db    # database for the iPhone and iPad app (no DDK needed)
 make dist      # zip + dmg + StarDict zip + SHA256SUMS in dist/
 ```
 
@@ -170,8 +186,22 @@ DMG برای نصب سیستمی مقصد کشیدن ندارد؛ دستورها
 ### آیفون و آیپد
 
 iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پس نمی‌توان این واژه‌نامه را
-به پنل **Look Up** سیستم در آن‌ها اضافه کرد. به‌جای آن از خروجی StarDict در یک
-برنامهٔ دیکشنری استفاده کنید:
+به پنل **Look Up** سیستم در آن‌ها اضافه کرد. به‌جای آن دو راه دارید.
+
+#### برنامهٔ آیفون و آیپد
+
+پوشهٔ [`ios/`](ios) یک برنامهٔ بومی برای آیفون و آیپد دارد (iOS/iPadOS 17 به بعد).
+این برنامه آفلاین کار می‌کند، هم واژه‌های انگلیسی و هم معنی‌های فارسی را جست‌وجو
+می‌کند و به واژه‌های مرتبط پیوند می‌دهد. برنامه در App Store نیست؛ برای نصب به مک
+و Xcode 16 یا جدیدتر نیاز دارید:
+
+۱. با `make ios-db` پایگاه دادهٔ واژه‌نامه را بسازید (فقط Python 3 لازم دارد).
+۲. فایل `ios/PersianDictionary.xcodeproj` را در Xcode باز کنید.
+۳. در **Signing & Capabilities** تیم خود را انتخاب کنید و اگر Xcode خواست، یک
+شناسهٔ یکتا (bundle identifier) بگذارید.
+۴. دستگاه خود را انتخاب کنید و **Run** را بزنید.
+
+#### خروجی StarDict برای برنامه‌های دیگر
 
 ۱. فایل `Persian-English-Dictionary-StarDict.zip` را با `make stardict` بسازید
 (فقط Python 3 لازم دارد و فایل در `dist/` ساخته می‌شود) یا اگر در
@@ -197,6 +227,7 @@ iOS و iPadOS بستهٔ `.dictionary` اپل را نصب نمی‌کنند؛ پ
 make build
 make install
 make stardict  # آیفون و آیپد؛ بدون نیاز به DDK
+make ios-db    # پایگاه دادهٔ برنامهٔ آیفون و آیپد
 make dist
 ```
 

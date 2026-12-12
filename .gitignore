@@ -35,3 +35,8 @@ __pycache__/
 /promo/music.wav
 /promo/doran.css
 /promo/promo-*.mp4
+
+# iPhone and iPad app
+/ios/PersianDictionary/Resources/dictionary.sqlite
+/ios/build/
+xcuserdata/
