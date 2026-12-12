@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from build_web import convert
+from build_web import convert, lookups
 from common import FOOTER, HEADER
 
 
@@ -24,6 +24,12 @@ class WebDataTest(unittest.TestCase):
         self.assertEqual(
             convert(list(ET.fromstring(xml.encode()))),
             {"titles": ["A", "b"], "senses": ["حقوق\tیک\nسه", "دو"], "related": [[1], []]},
+        )
+
+    def test_lookups(self):
+        data = {"titles": ["air brake", "Air-Brake", "none"], "senses": ["فنی\tترمز", "ترمز بادی", ""]}
+        self.assertEqual(
+            lookups(data), {"air brake": "air brake\n\nفنی: ترمز\n\nAir-Brake\n\nترمز بادی"}
         )
 
 

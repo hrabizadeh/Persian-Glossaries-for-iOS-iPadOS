@@ -74,6 +74,42 @@ function search(query) {
     .slice(0, MAX_RESULTS).map(([entry]) => entry);
 }
 
+/** The title for a word as it appears in running text ("Life", "books,", "walked"), if there is one. */
+function findTitle(text) {
+  if (titles.includes(text)) return text;
+  const key = fold(text.replace(/\s+/g, " "));
+  const stems = [key];
+  if (/^\p{L}+$/u.test(key)) {
+    const add = (suffix, ...endings) => {
+      const stem = key.slice(0, -suffix.length);
+      if (key.endsWith(suffix) && stem.length > 2) stems.push(...endings.map((ending) => stem + ending));
+    };
+    add("ies", "y");
+    add("ied", "y");
+    add("s", "");
+    add("es", "");
+    for (const suffix of ["ed", "ing"]) {
+      add(suffix, "", "e");
+      const stem = key.slice(0, -suffix.length);
+      if (key.endsWith(suffix) && stem.at(-1) === stem.at(-2)) stems.push(stem.slice(0, -1));
+    }
+  }
+  for (const stem of stems) {
+    const entry = stem ? titleKeys.indexOf(stem) : -1;
+    if (entry >= 0) return titles[entry];
+  }
+  return undefined;
+}
+
+/** Links from outside (the Share shortcut) carry selected text, which may not be an exact title. */
+function resolveWord() {
+  const text = currentWord().trim();
+  if (!text || titles.includes(currentWord())) return;
+  const title = findTitle(text);
+  if (!title) $("query").value = text.slice(0, 100);
+  history.replaceState(null, "", title ? `#${encodeURIComponent(title)}` : location.pathname);
+}
+
 function element(tag, properties, ...children) {
   const node = Object.assign(document.createElement(tag), properties);
   node.append(...children);
@@ -141,7 +177,10 @@ $("query").addEventListener("input", () => {
   render();
 });
 $("query").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => {
+  if (titles) resolveWord();
+  render();
+});
 
 const installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 $("install").hidden = Boolean(installed);
@@ -151,6 +190,7 @@ render();
   try {
     const worker = navigator.serviceWorker?.register("sw.js").then(() => navigator.serviceWorker.ready);
     buildIndex(await loadData());
+    resolveWord();
     render();
     $("status").textContent = `${titles.length.toLocaleString("en")} words ready.`;
     await worker;

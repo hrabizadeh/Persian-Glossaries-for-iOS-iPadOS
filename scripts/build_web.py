@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import shutil
+import unicodedata
 import xml.etree.ElementTree as ET
 
 from common import BUILD_DIR, D_NS, ROOT, XMLNS, split_files
@@ -57,6 +58,24 @@ def convert(entries: list[ET.Element]) -> dict[str, list]:
     }
 
 
+def lookup_key(title: str) -> str:
+    """File name of a word. The Share shortcut cleans selected text the same way."""
+    text = unicodedata.normalize("NFC", title).lower()
+    return " ".join("".join(c if c.isalnum() else " " for c in text).split())
+
+
+def lookups(data: dict[str, list]) -> dict[str, str]:
+    """Plain-text meanings by key, which the Share shortcut fetches and shows."""
+    pages: dict[str, str] = {}
+    for title, lines in zip(data["titles"], data["senses"]):
+        if lines:
+            senses = [line.replace("\t", ": ") for line in lines.split("\n")]
+            page = "\n\n".join([title, *senses])
+            key = lookup_key(title)
+            pages[key] = f"{pages[key]}\n\n{page}" if key in pages else page
+    return pages
+
+
 def main() -> None:
     entries = [
         entry
@@ -64,16 +83,21 @@ def main() -> None:
         for entry in ET.parse(path).getroot()
         if entry.get("id") != FRONT_MATTER_ID
     ]
-    data = json.dumps(convert(entries), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    converted = convert(entries)
+    data = json.dumps(converted, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     data_name = f"dictionary-{hashlib.sha256(data).hexdigest()[:12]}.json"
 
     shutil.rmtree(OUTPUT, ignore_errors=True)
     shutil.copytree(SOURCE, OUTPUT)
     (OUTPUT / data_name).write_bytes(data)
 
+    (OUTPUT / "lookup").mkdir()
+    for key, page in lookups(converted).items():
+        (OUTPUT / "lookup" / f"{key}.txt").write_text(page, encoding="utf-8")
+
     app = OUTPUT / "app.js"
     app.write_text(app.read_text(encoding="utf-8").replace("__DATA__", data_name), encoding="utf-8")
-    shell = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(OUTPUT.iterdir()) if p.name != data_name))
+    shell = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(OUTPUT.iterdir()) if p.is_file() and p.name != data_name))
     worker = OUTPUT / "sw.js"
     worker.write_text(
         worker.read_text(encoding="utf-8").replace("__VERSION__", shell.hexdigest()[:12]), encoding="utf-8"
